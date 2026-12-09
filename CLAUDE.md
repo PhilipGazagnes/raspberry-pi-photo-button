@@ -222,6 +222,7 @@ config/     # All settings (no secrets in this project)
 core/       # Photo cycle controller, schedule
 camera/     # Still photo (ffmpeg)
 display/    # Show a picture for a while (image viewer)
+sound/      # Play a sound in the background (audio player)
 systemd/    # Service + switch timer
 main.py     # Service entry point (wires gpiozero hardware)
 switch.py   # Starts/stops the service on schedule

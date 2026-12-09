@@ -31,6 +31,9 @@ ignore = [
     "UP045",   # Optional[X] is fine
 ]
 
+[tool.ruff.lint.pylint]
+max-args = 6  # PhotoButton: 5 injected parts + clock
+
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S101", "ARG002", "SLF001", "S108", "DTZ001"]  # naive local times
 "main.py" = ["ARG001"]  # signal handler signature is fixed

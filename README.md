@@ -1,6 +1,7 @@
 # Raspberry Pi Photo Button
 
-Press the button: the orange LED blinks for 3 s, the USB webcam takes a photo,
+Press the button: the orange LED blinks for 3 s while a sound plays, the USB
+webcam takes a photo,
 and the photo is shown full screen for 8 s. Photos are kept in `~/photos`,
 named after the time they were taken (`2026-12-09_14-19-05.jpg`).
 
@@ -19,6 +20,7 @@ must stay disabled (`sudo systemctl disable --now recorder recorder-watchdog`).
 | Orange LED | 12 | 32 |
 | USB webcam | `/dev/video0` | |
 | Screen | HDMI | |
+| Speaker | USB or HDMI (default audio output) | |
 
 All of these are set in `config/settings.py`.
 
@@ -43,6 +45,18 @@ The service user needs the `gpio` and `video` groups:
 `install.sh` creates the venv, installs 3 systemd files and enables
 `photo-button-switch.timer`. Every minute, and at boot, that timer runs
 `switch.py`, which starts or stops the photo button for the current time.
+
+## Countdown sound
+
+The sound file is not in git. Copy yours to `sounds/countdown.mp3` in the
+project folder (or change `COUNTDOWN_SOUND` in `config/settings.py`):
+
+```bash
+mkdir -p /opt/raspberry-pi-photo-button/sounds
+cp my-sound.mp3 /opt/raspberry-pi-photo-button/sounds/countdown.mp3
+```
+
+No file, no sound: the photo is still taken, and a warning is logged.
 
 ## Everyday commands
 

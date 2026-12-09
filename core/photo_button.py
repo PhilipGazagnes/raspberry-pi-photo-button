@@ -1,7 +1,8 @@
 """
 Photo Button Controller
 
-Button pressed -> LED blinks during the countdown -> photo -> shown on screen.
+Button pressed -> LED blinks (and a sound plays) during the countdown
+-> photo -> shown on screen.
 """
 
 import logging
@@ -14,6 +15,7 @@ from typing import Protocol
 
 from camera import CameraError, CameraInterface
 from display import DisplayError, DisplayInterface
+from sound import SoundError, SoundInterface
 
 
 class LightInterface(Protocol):
@@ -38,6 +40,7 @@ class PhotoOptions:
     show_seconds: float
     blink_on_seconds: float
     blink_off_seconds: float
+    countdown_sound: Path | None = None  # played when the countdown starts
 
 
 class PhotoButton:
@@ -49,11 +52,13 @@ class PhotoButton:
         camera: CameraInterface,
         display: DisplayInterface,
         options: PhotoOptions,
+        sound: SoundInterface | None = None,
         clock: Callable[[], datetime] = datetime.now,
     ) -> None:
         self.light = light
         self.camera = camera
         self.display = display
+        self.sound = sound
         self.options = options
         self.clock = clock  # injected so tests can fix the time
         self.logger = logging.getLogger(__name__)
@@ -93,6 +98,7 @@ class PhotoButton:
                 on_time=opts.blink_on_seconds,
                 off_time=opts.blink_off_seconds,
             )
+            self._play_countdown_sound()
             try:
                 # The camera waits for the countdown itself (see FFmpegCamera)
                 self.camera.take_photo(photo, opts.countdown_seconds)
@@ -107,3 +113,13 @@ class PhotoButton:
         except Exception:
             self.logger.exception("Unexpected error in photo cycle")
         return False
+
+    def _play_countdown_sound(self) -> None:
+        """Start the countdown sound, if any. A sound problem never stops
+        the photo: it is only logged."""
+        if self.sound is None or self.options.countdown_sound is None:
+            return
+        try:
+            self.sound.play(self.options.countdown_sound)
+        except SoundError as e:
+            self.logger.warning(f"No countdown sound: {e}")

@@ -8,6 +8,8 @@ There are no secrets in this project, so there is no .env file.
 from datetime import time
 from pathlib import Path
 
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+
 # =============================================================================
 # HARDWARE (BCM numbering: GPIO18 = physical pin 12)
 # =============================================================================
@@ -46,6 +48,18 @@ SHOW_SECONDS = 8.0  # how long the photo stays on the screen
 # --new-instance: without it, eom hands the picture to an eom window that may
 # already be open and exits at once, so we could not close it ourselves.
 VIEWER_COMMAND = ["eom", "--new-instance", "--fullscreen", "{photo}"]
+
+# =============================================================================
+# SOUND
+# =============================================================================
+
+# Played when the countdown starts. Not in git (sounds/ is ignored): copy
+# your own file there. Missing file = no sound (a warning is logged).
+# Set to None for no sound at all.
+COUNTDOWN_SOUND: Path | None = PROJECT_DIR / "sounds" / "countdown.mp3"
+# Command that plays a sound; "{sound}" is replaced by its path.
+# ffplay comes with ffmpeg. -nodisp: no window, -autoexit: quit at the end.
+SOUND_COMMAND = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error", "{sound}"]
 
 # =============================================================================
 # SCHEDULE (read by switch.py, run every minute by a systemd timer)
