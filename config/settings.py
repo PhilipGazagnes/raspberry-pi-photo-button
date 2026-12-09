@@ -58,11 +58,13 @@ VIEWER_COMMAND = ["eom", "--new-instance", "--fullscreen", "{photo}"]
 # ffplay comes with ffmpeg. -nodisp: no window, -autoexit: quit at the end.
 SOUND_COMMAND = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error", "{sound}"]
 
-# Every PLAYLIST_INTERVAL_MINUTES, on the clock (30: hh:00 and hh:30), plays
-# the next file of this folder (alphabetical order, in turn). Only while the
-# service runs. Not in git. Empty or missing folder = nothing played.
+# Every PLAYLIST_INTERVAL_MINUTES, on the clock (15: hh:00, :15, :30, :45),
+# plays the next file of this folder (alphabetical order, in turn). Only while
+# the service runs. Not in git. Empty or missing folder = nothing played.
+# With 4 files every 15 min, each file always plays at the same minute:
+# name them 1-..., 2-..., 3-..., 4-... to choose which.
 PLAYLIST_DIR = PROJECT_DIR / "sounds" / "playlist"
-PLAYLIST_INTERVAL_MINUTES = 30
+PLAYLIST_INTERVAL_MINUTES = 15
 
 # =============================================================================
 # SCHEDULE (read by switch.py, run every minute by a systemd timer)

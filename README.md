@@ -47,13 +47,21 @@ The service user needs the `gpio` and `video` groups:
 
 ## Playlist
 
-Every 30 minutes, on the clock (9:00, 9:30, 10:00...), the next file of
+Every 15 minutes, on the clock (9:00, 9:15, 9:30...), the next file of
 `sounds/playlist/` plays: files take turns, in alphabetical order. Only while
-the service runs. Not in git either: copy your files there.
+the service runs. Not in git: copy your files there. The interval is
+`PLAYLIST_INTERVAL_MINUTES` in `config/settings.py`.
+
+With 4 files, each one always plays at the same minute of the hour. A number
+in front of the names chooses which:
 
 ```bash
 mkdir -p /opt/raspberry-pi-photo-button/sounds/playlist
-cp song-1.mp3 song-2.mp3 /opt/raspberry-pi-photo-button/sounds/playlist/
+cd /opt/raspberry-pi-photo-button/sounds/playlist
+cp ~/a.mp3 1-a.mp3   # plays at :00
+cp ~/b.mp3 2-b.mp3   # plays at :15
+cp ~/c.mp3 3-c.mp3   # plays at :30
+cp ~/d.mp3 4-d.mp3   # plays at :45
 ```
 
 `install.sh` also stops the audio output from going to sleep after 5 s of
