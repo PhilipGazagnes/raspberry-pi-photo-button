@@ -23,7 +23,7 @@ BUTTON_BOUNCE_SECONDS = 0.05
 # PHOTO
 # =============================================================================
 
-COUNTDOWN_SECONDS = 2.0  # from button press to photo
+COUNTDOWN_SECONDS = 3.0  # from button press to photo
 BLINK_ON_SECONDS = 0.25  # LED on/off rhythm during the countdown
 BLINK_OFF_SECONDS = 0.25
 
@@ -40,11 +40,11 @@ PHOTO_NAME_FORMAT = "%Y-%m-%d_%H-%M-%S.jpg"
 # SCREEN
 # =============================================================================
 
-SHOW_SECONDS = 2.0  # how long the photo stays on the screen
+SHOW_SECONDS = 3.0  # how long the photo stays on the screen
 # Command that shows one picture full screen; "{photo}" is replaced by its path.
 # eom (Eye of MATE) ships with Raspberry Pi OS desktop.
 # --new-instance: without it, eom hands the picture to an eom window that may
-# already be open and exits at once, so we could not close it after 2 s.
+# already be open and exits at once, so we could not close it ourselves.
 VIEWER_COMMAND = ["eom", "--new-instance", "--fullscreen", "{photo}"]
 
 # =============================================================================
