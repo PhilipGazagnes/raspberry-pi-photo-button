@@ -219,7 +219,7 @@ Before creating/modifying modules:
 
 ```
 config/     # All settings (no secrets in this project)
-core/       # Photo cycle controller, schedule
+core/       # Photo cycle controller, schedule, playlist
 camera/     # Still photo (ffmpeg)
 display/    # Show a picture for a while (image viewer)
 sound/      # Play a sound in the background (audio player)

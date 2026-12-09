@@ -29,11 +29,13 @@ from config.settings import (
     LOG_FORMAT,
     PHOTO_DIR,
     PHOTO_NAME_FORMAT,
+    PLAYLIST_DIR,
+    PLAYLIST_INTERVAL_MINUTES,
     SHOW_SECONDS,
     SOUND_COMMAND,
     VIEWER_COMMAND,
 )
-from core import PhotoButton, PhotoOptions
+from core import PhotoButton, PhotoOptions, PlaylistPlayer
 from display import CommandViewer
 from sound import CommandPlayer
 
@@ -79,12 +81,19 @@ def main() -> None:
         sound=CommandPlayer(SOUND_COMMAND),
     )
     button.when_pressed = app.on_press
+    playlist = PlaylistPlayer(
+        CommandPlayer(SOUND_COMMAND),
+        PLAYLIST_DIR,
+        PLAYLIST_INTERVAL_MINUTES,
+    )
+    playlist.start()
 
     signal.signal(signal.SIGTERM, _stop)
     logger.info(f"Ready: press the button to take a photo (saved in {PHOTO_DIR})")
     try:
         signal.pause()  # sleep until a signal; button events run in threads
     finally:
+        playlist.stop()
         led.close()
         button.close()
         logger.info("Stopped")

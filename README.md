@@ -71,6 +71,20 @@ ffmpeg -f lavfi -t 1 -i anullsrc=r=44100:cl=mono -i my-sound.mp3 \
 silence (`system-config/51-no-audio-suspend.conf`). Without that, the start of
 the sound is cut while a USB speaker wakes up. It applies after a reboot.
 
+## Playlist
+
+Every 30 minutes, on the clock (9:00, 9:30, 10:00...), the next file of
+`sounds/playlist/` plays: files take turns, in alphabetical order. Only while
+the service runs. Not in git either: copy your files there.
+
+```bash
+mkdir -p /opt/raspberry-pi-photo-button/sounds/playlist
+cp song-1.mp3 song-2.mp3 /opt/raspberry-pi-photo-button/sounds/playlist/
+```
+
+A song can still be playing when the button is pressed: the countdown sound
+then plays over it.
+
 ## Everyday commands
 
 ```bash

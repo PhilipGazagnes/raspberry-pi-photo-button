@@ -64,6 +64,12 @@ COUNTDOWN_SOUND: Path | None = PROJECT_DIR / "sounds" / "countdown.mp3"
 # ffplay comes with ffmpeg. -nodisp: no window, -autoexit: quit at the end.
 SOUND_COMMAND = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error", "{sound}"]
 
+# Every PLAYLIST_INTERVAL_MINUTES, on the clock (30: hh:00 and hh:30), plays
+# the next file of this folder (alphabetical order, in turn). Only while the
+# service runs. Not in git. Empty or missing folder = nothing played.
+PLAYLIST_DIR = PROJECT_DIR / "sounds" / "playlist"
+PLAYLIST_INTERVAL_MINUTES = 30
+
 # =============================================================================
 # SCHEDULE (read by switch.py, run every minute by a systemd timer)
 # =============================================================================
