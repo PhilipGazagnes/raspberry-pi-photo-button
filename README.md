@@ -33,8 +33,12 @@ sudo mkdir -p /opt/raspberry-pi-photo-button
 sudo chown "$USER": /opt/raspberry-pi-photo-button
 git clone https://github.com/PhilipGazagnes/raspberry-pi-photo-button.git /opt/raspberry-pi-photo-button
 cd /opt/raspberry-pi-photo-button
-./install.sh
+./install.sh            # service runs as you
+./install.sh sapin      # or as another user (the one logged in on the desktop)
 ```
+
+The service user needs the `gpio` and `video` groups:
+`sudo usermod -aG gpio,video sapin`.
 
 `install.sh` creates the venv, installs 3 systemd files and enables
 `photo-button-switch.timer`. Every minute, and at boot, that timer runs
