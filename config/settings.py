@@ -25,10 +25,8 @@ BUTTON_BOUNCE_SECONDS = 0.05
 # PHOTO
 # =============================================================================
 
-# From button press to photo. Long enough for the whole countdown sound:
-# 1 s of silence + 4.2 s of sound (see README), minus ~0.5 s the
-# camera takes to open after the countdown (see FFmpegCamera).
-COUNTDOWN_SECONDS = 5.0
+# From button press to photo (the camera adds ~0.5 s to open).
+COUNTDOWN_SECONDS = 4.0
 BLINK_ON_SECONDS = 0.25  # LED on/off rhythm during the countdown
 BLINK_OFF_SECONDS = 0.25
 
