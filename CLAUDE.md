@@ -224,6 +224,7 @@ camera/     # Still photo (ffmpeg)
 display/    # Show a picture for a while (image viewer)
 sound/      # Play a sound in the background (audio player)
 systemd/    # Service + switch timer
+system-config/ # OS settings installed by install.sh (audio)
 main.py     # Service entry point (wires gpiozero hardware)
 switch.py   # Starts/stops the service on schedule
 ```

@@ -58,6 +58,10 @@ cp my-sound.mp3 /opt/raspberry-pi-photo-button/sounds/countdown.mp3
 
 No file, no sound: the photo is still taken, and a warning is logged.
 
+`install.sh` also stops the audio output from going to sleep after 5 s of
+silence (`system-config/51-no-audio-suspend.conf`). Without that, the start of
+the sound is cut while a USB speaker wakes up. It applies after a reboot.
+
 ## Everyday commands
 
 ```bash

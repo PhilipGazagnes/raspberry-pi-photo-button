@@ -27,6 +27,11 @@ for unit in photo-button.service photo-button-switch.service \
         "$DIR/systemd/$unit" | sudo tee "/etc/systemd/system/$unit" >/dev/null
 done
 
+# Keep the speaker awake, or the start of the countdown sound is cut.
+# Applies at the next login (or reboot) of the desktop user.
+sudo mkdir -p /etc/wireplumber/wireplumber.conf.d
+sudo cp "$DIR/system-config/51-no-audio-suspend.conf" /etc/wireplumber/wireplumber.conf.d/
+
 sudo systemctl daemon-reload
 # Only the timer is enabled: it starts and stops the service on schedule.
 sudo systemctl enable --now photo-button-switch.timer
