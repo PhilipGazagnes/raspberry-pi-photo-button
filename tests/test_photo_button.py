@@ -7,7 +7,6 @@ from pathlib import Path
 from camera import CameraError
 from core import PhotoButton, PhotoOptions
 from display import DisplayError
-from sound import SoundError
 
 
 class FakeLight:
@@ -47,23 +46,11 @@ class FakeDisplay:
         self.shown.append((photo, seconds))
 
 
-class FakeSound:
-    def __init__(self, error: Exception | None = None) -> None:
-        self.error = error
-        self.played: list[Path] = []
-
-    def play(self, sound: Path) -> None:
-        if self.error:
-            raise self.error
-        self.played.append(sound)
-
-
 def make_app(
     tmp_path: Path,
     camera: FakeCamera,
     display: FakeDisplay,
     light: FakeLight,
-    sound: FakeSound | None = None,
 ) -> PhotoButton:
     options = PhotoOptions(
         photo_dir=tmp_path / "photos",
@@ -72,14 +59,12 @@ def make_app(
         show_seconds=3.0,
         blink_on_seconds=0.25,
         blink_off_seconds=0.25,
-        countdown_sound=Path("countdown.mp3"),
     )
     return PhotoButton(
         light,
         camera,
         display,
         options,
-        sound=sound,
         clock=lambda: datetime(2026, 12, 9, 10, 30, 5),
     )
 
@@ -127,20 +112,3 @@ def test_press_during_a_cycle_is_ignored(tmp_path: Path) -> None:
         pass
 
     assert len(camera.calls) == 1
-
-
-def test_countdown_sound_plays(tmp_path: Path) -> None:
-    sound = FakeSound()
-    app = make_app(tmp_path, FakeCamera(), FakeDisplay(), FakeLight(), sound)
-
-    assert app.take_and_show() is True
-    assert sound.played == [Path("countdown.mp3")]
-
-
-def test_sound_error_does_not_stop_the_photo(tmp_path: Path) -> None:
-    sound = FakeSound(error=SoundError("no file"))
-    display = FakeDisplay()
-    app = make_app(tmp_path, FakeCamera(), display, FakeLight(), sound)
-
-    assert app.take_and_show() is True
-    assert len(display.shown) == 1

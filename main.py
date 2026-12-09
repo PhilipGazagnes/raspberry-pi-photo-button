@@ -23,7 +23,6 @@ from config.settings import (
     CAMERA_RESOLUTION,
     CAMERA_TIMEOUT_SECONDS,
     COUNTDOWN_SECONDS,
-    COUNTDOWN_SOUND,
     GPIO_BUTTON_PIN,
     GPIO_LED_PIN,
     LOG_FORMAT,
@@ -76,9 +75,7 @@ def main() -> None:
             show_seconds=SHOW_SECONDS,
             blink_on_seconds=BLINK_ON_SECONDS,
             blink_off_seconds=BLINK_OFF_SECONDS,
-            countdown_sound=COUNTDOWN_SOUND,
         ),
-        sound=CommandPlayer(SOUND_COMMAND),
     )
     button.when_pressed = app.on_press
     playlist = PlaylistPlayer(

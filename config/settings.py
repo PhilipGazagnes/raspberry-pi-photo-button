@@ -26,7 +26,7 @@ BUTTON_BOUNCE_SECONDS = 0.05
 # =============================================================================
 
 # From button press to photo (the camera adds ~0.5 s to open).
-COUNTDOWN_SECONDS = 4.0
+COUNTDOWN_SECONDS = 3.0
 BLINK_ON_SECONDS = 0.25  # LED on/off rhythm during the countdown
 BLINK_OFF_SECONDS = 0.25
 
@@ -54,10 +54,6 @@ VIEWER_COMMAND = ["eom", "--new-instance", "--fullscreen", "{photo}"]
 # SOUND
 # =============================================================================
 
-# Played when the countdown starts. Not in git (sounds/ is ignored): copy
-# your own file there. Missing file = no sound (a warning is logged).
-# Set to None for no sound at all.
-COUNTDOWN_SOUND: Path | None = PROJECT_DIR / "sounds" / "countdown.mp3"
 # Command that plays a sound; "{sound}" is replaced by its path.
 # ffplay comes with ffmpeg. -nodisp: no window, -autoexit: quit at the end.
 SOUND_COMMAND = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error", "{sound}"]
