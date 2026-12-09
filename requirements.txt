@@ -1,0 +1,3 @@
+# On the Pi, gpiozero and lgpio come from Raspberry Pi OS (install.sh makes
+# the venv with --system-site-packages). ffmpeg and eom are system programs.
+gpiozero>=2.0

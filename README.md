@@ -1,0 +1,68 @@
+# Raspberry Pi Photo Button
+
+Press the button: the green LED blinks for 2 s, the USB webcam takes a photo,
+and the photo is shown full screen for 2 s. Photos are kept in `~/photos`,
+named after the time they were taken (`2026-12-09_14-19-05.jpg`).
+
+It runs Monday to Friday, 9:00 to 18:00. It shares the camera, button and LED
+with [raspberry-pi-video-recorder](https://github.com/PhilipGazagnes/raspberry-pi-video-recorder):
+during those hours the recorder is stopped, and it is started again after.
+
+## Hardware
+
+| Part | GPIO (BCM) | Physical pin |
+|---|---|---|
+| Button (to ground) | 18 | 12 |
+| Green LED | 13 | 33 |
+| USB webcam | `/dev/video0` | |
+| Screen | HDMI | |
+
+All of these are set in `config/settings.py`.
+
+## Install on the Pi
+
+Needs Raspberry Pi OS **with desktop**, automatic login to the desktop, and
+screen blanking off (`sudo raspi-config` → Display Options → Screen Blanking → No).
+`ffmpeg`, `eom`, `gpiozero` and `lgpio` already ship with it.
+
+```bash
+sudo mkdir -p /opt/raspberry-pi-photo-button
+sudo chown "$USER": /opt/raspberry-pi-photo-button
+git clone https://github.com/PhilipGazagnes/raspberry-pi-photo-button.git /opt/raspberry-pi-photo-button
+cd /opt/raspberry-pi-photo-button
+./install.sh
+```
+
+`install.sh` creates the venv, installs 3 systemd files and enables
+`photo-button-switch.timer`. Every minute, and at boot, that timer runs
+`switch.py`, which starts or stops the services for the current time.
+
+## Everyday commands
+
+```bash
+journalctl -u photo-button -f                  # live logs
+systemctl status photo-button                  # is it running?
+sudo systemctl stop photo-button-switch.timer  # pause the schedule (maintenance)
+sudo systemctl start photo-button-switch.timer # resume it
+```
+
+While the timer runs, starting or stopping a service by hand is undone
+within a minute. Stop the timer first.
+
+## Change the schedule or timings
+
+Edit `config/settings.py` (`ACTIVE_WEEKDAYS`, `ACTIVE_FROM`, `ACTIVE_UNTIL`,
+`COUNTDOWN_SECONDS`, `SHOW_SECONDS`, ...), then
+`sudo systemctl restart photo-button` if it is running. The schedule change is
+picked up at the next minute.
+
+## Development
+
+Tests and lint need no hardware:
+
+```bash
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+./lint.sh
+```

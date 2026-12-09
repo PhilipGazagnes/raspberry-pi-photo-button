@@ -1,0 +1,8 @@
+[Unit]
+Description=Start or stop the photo button according to the schedule
+
+[Service]
+Type=oneshot
+# Runs as root: it starts and stops services
+WorkingDirectory=/opt/raspberry-pi-photo-button
+ExecStart=/opt/raspberry-pi-photo-button/.venv/bin/python switch.py

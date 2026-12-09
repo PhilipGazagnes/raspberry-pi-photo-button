@@ -1,0 +1,20 @@
+[Unit]
+Description=Photo Button (button -> countdown -> photo -> screen)
+# Not enabled at boot: photo-button-switch.timer starts and stops it.
+
+[Service]
+Type=simple
+User=philip
+WorkingDirectory=/opt/raspberry-pi-photo-button
+ExecStart=/opt/raspberry-pi-photo-button/.venv/bin/python main.py
+Restart=on-failure
+RestartSec=10
+
+# Lets the image viewer draw on the desktop of the user logged in on the
+# screen (Wayland). Requires automatic login to the desktop.
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=PYTHONUNBUFFERED=1
+
+StandardOutput=journal
+StandardError=journal

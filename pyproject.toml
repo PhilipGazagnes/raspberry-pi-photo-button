@@ -1,0 +1,55 @@
+[project]
+name = "raspberry-pi-photo-button"
+version = "0.1.0"
+description = "Raspberry Pi photo button: press, countdown, photo, shown on screen"
+authors = [{name = "PhilipGazagnes"}]
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "C90", "I", "N", "UP", "S", "B", "A", "COM", "C4", "DTZ",
+    "EM", "EXE", "ICN", "G", "INP", "PIE", "PT", "Q", "RSE", "RET", "SIM",
+    "TID", "TCH", "ARG", "PTH", "PGH", "PL", "TRY", "FLY", "PERF", "FURB",
+    "LOG", "RUF",
+]
+ignore = [
+    "G004",    # f-strings in logging are more readable
+    "EM101",   # string literal in exception
+    "EM102",   # f-string in exception
+    "TRY003",  # long messages outside the exception class
+    "TRY300",  # return inside try
+    "TRY400",  # logging.error instead of logging.exception
+    "S603",    # subprocess call: commands come from our own config
+    "S607",    # partial executable path (ffmpeg, eom, systemctl)
+    "DTZ005",  # datetime.now() without tz: local time is what we want
+    "PLR2004", # magic values
+    "COM812",  # trailing comma: black decides
+    "UP045",   # Optional[X] is fine
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "ARG002", "SLF001", "S108", "DTZ001"]  # naive local times
+"main.py" = ["ARG001"]  # signal handler signature is fixed
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+no_implicit_optional = true
+strict_equality = true

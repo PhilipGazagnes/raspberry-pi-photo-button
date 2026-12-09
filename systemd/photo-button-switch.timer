@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the photo button schedule every minute and at boot
+
+[Timer]
+# The hours live in config/settings.py; this only decides how often to check.
+OnBootSec=30s
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
