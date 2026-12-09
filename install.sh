@@ -30,5 +30,5 @@ done
 sudo systemctl daemon-reload
 # Only the timer is enabled: it starts and stops the service on schedule.
 sudo systemctl enable --now photo-button-switch.timer
-echo "Installed for $USER_NAME. Photos go to ~$USER_NAME/photos."
+echo "Installed for $USER_NAME. Photos go to $(getent passwd "$USER_NAME" | cut -d: -f6)/photos."
 echo "Logs: journalctl -u photo-button -f"

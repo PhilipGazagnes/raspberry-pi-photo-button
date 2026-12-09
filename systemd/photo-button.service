@@ -5,8 +5,13 @@ Description=Photo Button (button -> countdown -> photo -> screen)
 [Service]
 Type=simple
 User=philip
-WorkingDirectory=/opt/raspberry-pi-photo-button
-ExecStart=/opt/raspberry-pi-photo-button/.venv/bin/python main.py
+# WHY not run from the project folder?
+# lgpio (gpiozero's GPIO library on a Pi 5) writes small pipe files in the
+# current folder. The service user may not own the project folder, so it runs
+# from /run/photo-button, which systemd creates for it at each start.
+RuntimeDirectory=photo-button
+WorkingDirectory=/run/photo-button
+ExecStart=/opt/raspberry-pi-photo-button/.venv/bin/python /opt/raspberry-pi-photo-button/main.py
 Restart=on-failure
 RestartSec=10
 
