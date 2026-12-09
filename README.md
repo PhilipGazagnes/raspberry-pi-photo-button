@@ -1,7 +1,7 @@
 # Raspberry Pi Photo Button
 
 Press the button: the orange LED blinks for 3 s, the USB webcam takes a photo,
-and the photo is shown full screen for 3 s. Photos are kept in `~/photos`,
+and the photo is shown full screen for 8 s. Photos are kept in `~/photos`,
 named after the time they were taken (`2026-12-09_14-19-05.jpg`).
 
 It runs Monday to Friday, 9:00 to 18:00.

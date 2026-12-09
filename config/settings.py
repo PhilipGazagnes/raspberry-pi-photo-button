@@ -40,7 +40,7 @@ PHOTO_NAME_FORMAT = "%Y-%m-%d_%H-%M-%S.jpg"
 # SCREEN
 # =============================================================================
 
-SHOW_SECONDS = 3.0  # how long the photo stays on the screen
+SHOW_SECONDS = 8.0  # how long the photo stays on the screen
 # Command that shows one picture full screen; "{photo}" is replaced by its path.
 # eom (Eye of MATE) ships with Raspberry Pi OS desktop.
 # --new-instance: without it, eom hands the picture to an eom window that may
