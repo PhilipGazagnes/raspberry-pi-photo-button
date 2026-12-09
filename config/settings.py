@@ -13,7 +13,7 @@ from pathlib import Path
 # =============================================================================
 
 GPIO_BUTTON_PIN = 18  # physical pin 12, button wired to ground
-GPIO_LED_PIN = 13  # physical pin 33, LED blinks during the countdown
+GPIO_LED_PIN = 12  # physical pin 32 (orange LED), blinks during the countdown
 
 # WHY 50 ms? A mechanical switch "bounces" for a few ms when pressed:
 # it sends several quick on/off signals. Anything inside 50 ms is ignored.

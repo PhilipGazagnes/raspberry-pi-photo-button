@@ -1,6 +1,6 @@
 # Raspberry Pi Photo Button
 
-Press the button: the green LED blinks for 2 s, the USB webcam takes a photo,
+Press the button: the orange LED blinks for 2 s, the USB webcam takes a photo,
 and the photo is shown full screen for 2 s. Photos are kept in `~/photos`,
 named after the time they were taken (`2026-12-09_14-19-05.jpg`).
 
@@ -16,7 +16,7 @@ must stay disabled (`sudo systemctl disable --now recorder recorder-watchdog`).
 | Part | GPIO (BCM) | Physical pin |
 |---|---|---|
 | Button (to ground) | 18 | 12 |
-| Green LED | 13 | 33 |
+| Orange LED | 12 | 32 |
 | USB webcam | `/dev/video0` | |
 | Screen | HDMI | |
 
