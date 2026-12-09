@@ -54,9 +54,31 @@ VIEWER_COMMAND = ["eom", "--new-instance", "--fullscreen", "{photo}"]
 # SOUND
 # =============================================================================
 
+# WHY a 30 Hz tone before each sound?
+# The USB speaker switches its amplifier off when it gets no sound, and takes
+#   ~1 s of real signal to switch it on again: the start of a sound was lost.
+#   Silence, or zeros streamed all the time, do not wake it up.
+# 2 s of a 30 Hz tone, joined to the sound with no gap, wakes it up. A small
+#   speaker can hardly reproduce 30 Hz, so the tone is (almost) not heard.
+# Cost: each sound starts 2 s late.
+WAKE_TONE = "sine=frequency=30:duration=2:sample_rate=44100,volume=0.3"
+# Both parts must have the same format to be joined
+_FORMAT = "aformat=sample_rates=44100:channel_layouts=stereo"
 # Command that plays a sound; "{sound}" is replaced by its path.
 # ffplay comes with ffmpeg. -nodisp: no window, -autoexit: quit at the end.
-SOUND_COMMAND = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error", "{sound}"]
+# "-f lavfi" plays a filter graph: tone, then the file (amovie), joined.
+# The path goes inside the graph: it must not contain : , ; ' [ ] or \
+SOUND_COMMAND = [
+    "ffplay",
+    "-nodisp",
+    "-autoexit",
+    "-loglevel",
+    "error",
+    "-f",
+    "lavfi",
+    f"{WAKE_TONE},{_FORMAT}[wake];amovie={{sound}},{_FORMAT}[sound];"
+    "[wake][sound]concat=v=0:a=1",
+]
 
 # Every PLAYLIST_INTERVAL_MINUTES, on the clock (15: hh:00, :15, :30, :45),
 # plays the next file of this folder (alphabetical order, in turn). Only while

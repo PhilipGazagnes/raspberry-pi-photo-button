@@ -64,9 +64,14 @@ cp ~/c.mp3 3-c.mp3   # plays at :30
 cp ~/d.mp3 4-d.mp3   # plays at :45
 ```
 
-`install.sh` also stops the audio output from going to sleep after 5 s of
-silence (`system-config/51-no-audio-suspend.conf`), so the start of a song is
-not cut while a USB speaker wakes up. It applies after a reboot.
+Each sound is preceded by 2 s of a quiet 30 Hz tone (so it starts at
+hh:15:02, not hh:15:00). The USB speaker switches its amplifier off when idle
+and needs about 1 s of real signal to switch it on: without the tone, the
+start of every sound was lost. See `SOUND_COMMAND` in `config/settings.py`.
+File names must not contain `: , ; ' [ ]` or `\`.
+
+`install.sh` also stops PipeWire from putting the audio output to sleep
+(`system-config/51-no-audio-suspend.conf`). It applies after a reboot.
 
 ## Everyday commands
 
