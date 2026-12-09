@@ -56,9 +56,5 @@ ACTIVE_FROM = time(9, 0)
 ACTIVE_UNTIL = time(18, 0)
 
 SERVICE_NAME = "photo-button.service"
-# The service that uses the same camera, button and LED outside active hours.
-# It is stopped during active hours and started again after.
-# Set to "" to leave it alone.
-SHARED_HARDWARE_SERVICE = "recorder.service"
 
 LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"

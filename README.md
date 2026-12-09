@@ -4,9 +4,12 @@ Press the button: the green LED blinks for 2 s, the USB webcam takes a photo,
 and the photo is shown full screen for 2 s. Photos are kept in `~/photos`,
 named after the time they were taken (`2026-12-09_14-19-05.jpg`).
 
-It runs Monday to Friday, 9:00 to 18:00. It shares the camera, button and LED
-with [raspberry-pi-video-recorder](https://github.com/PhilipGazagnes/raspberry-pi-video-recorder):
-during those hours the recorder is stopped, and it is started again after.
+It runs Monday to Friday, 9:00 to 18:00.
+
+It uses the same Pi and hardware as
+[raspberry-pi-video-recorder](https://github.com/PhilipGazagnes/raspberry-pi-video-recorder).
+Only one program can use the camera, button and LED at a time, so the recorder
+must stay disabled (`sudo systemctl disable --now recorder recorder-watchdog`).
 
 ## Hardware
 
@@ -35,7 +38,7 @@ cd /opt/raspberry-pi-photo-button
 
 `install.sh` creates the venv, installs 3 systemd files and enables
 `photo-button-switch.timer`. Every minute, and at boot, that timer runs
-`switch.py`, which starts or stops the services for the current time.
+`switch.py`, which starts or stops the photo button for the current time.
 
 ## Everyday commands
 

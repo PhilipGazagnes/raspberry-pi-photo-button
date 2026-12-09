@@ -3,9 +3,9 @@
 ## Project Vision
 
 Press a button, a 2 s countdown (LED blinking), a photo from a USB webcam,
-shown on the screen for 2 s. Runs on a schedule, on the same Pi as
-raspberry-pi-video-recorder, never at the same time (they share the camera,
-button and LED: see switch.py).
+shown on the screen for 2 s. Runs on a schedule (see switch.py).
+Same Pi and hardware as raspberry-pi-video-recorder, which must stay
+disabled: they cannot share the camera, button and LED.
 
 Generic and reusable: no domain logic, everything driven by config.
 
