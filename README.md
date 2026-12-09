@@ -1,6 +1,6 @@
 # Raspberry Pi Photo Button
 
-Press the button: the orange LED blinks for 3 s while a sound plays, the USB
+Press the button: the orange LED blinks for 5 s while a sound plays, the USB
 webcam takes a photo,
 and the photo is shown full screen for 8 s. Photos are kept in `~/photos`,
 named after the time they were taken (`2026-12-09_14-19-05.jpg`).
@@ -57,6 +57,15 @@ cp my-sound.mp3 /opt/raspberry-pi-photo-button/sounds/countdown.mp3
 ```
 
 No file, no sound: the photo is still taken, and a warning is logged.
+
+The first fraction of a second of a sound is lost while the player and the
+speaker get going. Start the file with 1 s of silence, so the silence is lost
+instead (and make `COUNTDOWN_SECONDS` long enough for the whole file):
+
+```bash
+ffmpeg -f lavfi -t 1 -i anullsrc=r=44100:cl=mono -i my-sound.mp3 \
+    -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1" sounds/countdown.mp3
+```
 
 `install.sh` also stops the audio output from going to sleep after 5 s of
 silence (`system-config/51-no-audio-suspend.conf`). Without that, the start of
