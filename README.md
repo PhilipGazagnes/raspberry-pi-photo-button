@@ -45,23 +45,27 @@ The service user needs the `gpio` and `video` groups:
 `photo-button-switch.timer`. Every minute, and at boot, that timer runs
 `switch.py`, which starts or stops the photo button for the current time.
 
-## Playlist
+## Playlists
 
-Every 15 minutes, on the clock (9:00, 9:15, 9:30...), the next file of
-`sounds/playlist/` plays: files take turns, in alphabetical order. Only while
-the service runs. Not in git: copy your files there. The interval is
-`PLAYLIST_INTERVAL_MINUTES` in `config/settings.py`.
+Two folders of sounds, not in git (copy your files there). In each one the
+files play one at a time, in turn (alphabetical order), then back to the
+first. Only while the service runs. Settings: `SONGS_*` and `JINGLES_*` in
+`config/settings.py`.
 
-With 4 files, each one always plays at the same minute of the hour. A number
-in front of the names chooses which:
+- `sounds/songs/`: every half hour, at :00 and :30. Add songs at any time,
+  no restart needed.
+- `sounds/jingles/`: in between, at :15 and :45. With 2 files, the first
+  always plays at :15 and the second at :45.
+
+Use names with no spaces or accents: the path goes into an ffmpeg filter.
 
 ```bash
-mkdir -p /opt/raspberry-pi-photo-button/sounds/playlist
-cd /opt/raspberry-pi-photo-button/sounds/playlist
-cp ~/a.mp3 1-a.mp3   # plays at :00
-cp ~/b.mp3 2-b.mp3   # plays at :15
-cp ~/c.mp3 3-c.mp3   # plays at :30
-cp ~/d.mp3 4-d.mp3   # plays at :45
+cd /opt/raspberry-pi-photo-button/sounds
+mkdir -p songs jingles
+cp ~/a.mp3 songs/1-a.mp3     # songs: 1, 2, 3... then 1 again
+cp ~/b.mp3 songs/2-b.mp3
+cp ~/c.mp3 jingles/1-c.mp3   # plays at :15
+cp ~/d.mp3 jingles/2-d.mp3   # plays at :45
 ```
 
 Each sound is preceded by 2 s of a quiet 30 Hz tone (so it starts at

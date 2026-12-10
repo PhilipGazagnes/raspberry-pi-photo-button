@@ -80,13 +80,20 @@ SOUND_COMMAND = [
     "[wake][sound]concat=v=0:a=1",
 ]
 
-# Every PLAYLIST_INTERVAL_MINUTES, on the clock (15: hh:00, :15, :30, :45),
-# plays the next file of this folder (alphabetical order, in turn). Only while
-# the service runs. Not in git. Empty or missing folder = nothing played.
-# With 4 files every 15 min, each file always plays at the same minute:
-# name them 1-..., 2-..., 3-..., 4-... to choose which.
-PLAYLIST_DIR = PROJECT_DIR / "sounds" / "playlist"
-PLAYLIST_INTERVAL_MINUTES = 15
+# Two playlists, each a folder whose files play one at a time, in turn
+# (alphabetical order), then back to the first. Only while the service runs.
+# Not in git. Empty or missing folder = nothing played.
+# Name files with no spaces or accents (the path goes into an ffmpeg filter).
+#
+# Songs: every half hour, at hh:00 and hh:30. Add songs at any time.
+SONGS_DIR = PROJECT_DIR / "sounds" / "songs"
+SONGS_INTERVAL_MINUTES = 30
+SONGS_OFFSET_MINUTES = 0
+# Jingles: between the songs, at hh:15 and hh:45. With 2 files, each one
+# always plays at the same minute (1-... at :15, 2-... at :45).
+JINGLES_DIR = PROJECT_DIR / "sounds" / "jingles"
+JINGLES_INTERVAL_MINUTES = 30
+JINGLES_OFFSET_MINUTES = 15
 
 # =============================================================================
 # SCHEDULE (read by switch.py, run every minute by a systemd timer)

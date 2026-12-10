@@ -30,6 +30,34 @@ def test_next_slot_is_on_the_half_hour() -> None:
     assert next_slot(datetime(2026, 12, 9, 23, 45), 30) == datetime(2026, 12, 10, 0, 0)
 
 
+def test_next_slot_with_offset_is_on_the_quarters() -> None:
+    day = datetime(2026, 12, 9)
+    assert next_slot(day.replace(hour=9), 30, 15) == day.replace(hour=9, minute=15)
+    assert next_slot(day.replace(hour=9, minute=15), 30, 15) == day.replace(
+        hour=9,
+        minute=45,
+    )
+    assert next_slot(day.replace(hour=23, minute=50), 30, 15) == datetime(
+        2026,
+        12,
+        10,
+        0,
+        15,
+    )
+
+
+def test_offset_files_take_turns_from_the_first(tmp_path: Path) -> None:
+    (tmp_path / "a.mp3").write_bytes(b"")
+    (tmp_path / "b.mp3").write_bytes(b"")
+    sound = FakeSound()
+    player = PlaylistPlayer(sound, tmp_path, interval_minutes=30, offset_minutes=15)
+
+    for hour, minute in [(9, 15), (9, 45), (10, 15)]:
+        player.play_slot(datetime(2026, 12, 9, hour, minute))
+
+    assert sound.played == ["a.mp3", "b.mp3", "a.mp3"]
+
+
 def test_files_take_turns(tmp_path: Path) -> None:
     (tmp_path / "a.mp3").write_bytes(b"")
     (tmp_path / "b.mp3").write_bytes(b"")

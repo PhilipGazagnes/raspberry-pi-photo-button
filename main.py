@@ -25,12 +25,16 @@ from config.settings import (
     COUNTDOWN_SECONDS,
     GPIO_BUTTON_PIN,
     GPIO_LED_PIN,
+    JINGLES_DIR,
+    JINGLES_INTERVAL_MINUTES,
+    JINGLES_OFFSET_MINUTES,
     LOG_FORMAT,
     PHOTO_DIR,
     PHOTO_NAME_FORMAT,
-    PLAYLIST_DIR,
-    PLAYLIST_INTERVAL_MINUTES,
     SHOW_SECONDS,
+    SONGS_DIR,
+    SONGS_INTERVAL_MINUTES,
+    SONGS_OFFSET_MINUTES,
     SOUND_COMMAND,
     VIEWER_COMMAND,
 )
@@ -78,19 +82,31 @@ def main() -> None:
         ),
     )
     button.when_pressed = app.on_press
-    playlist = PlaylistPlayer(
-        CommandPlayer(SOUND_COMMAND),
-        PLAYLIST_DIR,
-        PLAYLIST_INTERVAL_MINUTES,
-    )
-    playlist.start()
+    # Songs at :00 and :30, jingles at :15 and :45: never two at once.
+    playlists = [
+        PlaylistPlayer(
+            CommandPlayer(SOUND_COMMAND),
+            SONGS_DIR,
+            SONGS_INTERVAL_MINUTES,
+            SONGS_OFFSET_MINUTES,
+        ),
+        PlaylistPlayer(
+            CommandPlayer(SOUND_COMMAND),
+            JINGLES_DIR,
+            JINGLES_INTERVAL_MINUTES,
+            JINGLES_OFFSET_MINUTES,
+        ),
+    ]
+    for playlist in playlists:
+        playlist.start()
 
     signal.signal(signal.SIGTERM, _stop)
     logger.info(f"Ready: press the button to take a photo (saved in {PHOTO_DIR})")
     try:
         signal.pause()  # sleep until a signal; button events run in threads
     finally:
-        playlist.stop()
+        for playlist in playlists:
+            playlist.stop()
         led.close()
         button.close()
         logger.info("Stopped")
